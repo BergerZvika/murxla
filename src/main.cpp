@@ -550,6 +550,8 @@ set_sigint_handler_stats(void)
   "  --[no-]dt                    theory of datatypes\n"                       \
   "  --[no-]fp                    theory of floating-points\n"                 \
   "  --[no-]ints                  theory of integers\n"                        \
+  "  --[no-]pbv                   theory of parametric bit-vectors (cvc5),\n" \
+  "                               --pbv also enables integers\n"             \
   "  --[no-]quant                 quantifiers\n"                               \
   "  --[no-]reals                 theory of reals\n"                           \
   "  --[no-]seq                   theory of sequences\n"                       \
@@ -941,6 +943,14 @@ parse_options(Options& options, int argc, char* argv[])
     {
       options.enabled_theories.push_back(THEORY_INT);
     }
+    else if (arg == "--pbv")
+    {
+      /* Recorded in the trace so that --untrace re-enables PBV. */
+      record_args.push_back(arg);
+      /* Width terms of parametric bit-vectors are integers. */
+      options.enabled_theories.push_back(THEORY_PBV);
+      options.enabled_theories.push_back(THEORY_INT);
+    }
     else if (arg == "--quant")
     {
       options.enabled_theories.push_back(THEORY_QUANT);
@@ -992,6 +1002,10 @@ parse_options(Options& options, int argc, char* argv[])
     else if (arg == "--no-ff")
     {
       options.disabled_theories.insert(THEORY_FF);
+    }
+    else if (arg == "--no-pbv")
+    {
+      options.disabled_theories.insert(THEORY_PBV);
     }
     else if (arg == "--no-fp")
     {

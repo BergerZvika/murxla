@@ -73,6 +73,12 @@ get_reglan_sort_string()
 }
 
 static std::string
+get_pbv_sort_string()
+{
+  return "PBitVec";
+}
+
+static std::string
 get_bv_sort_string(uint32_t size)
 {
   std::stringstream sort;
@@ -228,6 +234,12 @@ bool
 Smt2Sort::is_int() const
 {
   return d_kind == SORT_INT;
+}
+
+bool
+Smt2Sort::is_pbv() const
+{
+  return d_kind == SORT_PBV;
 }
 
 bool
@@ -1211,8 +1223,16 @@ Smt2Solver::mk_value(Sort sort, const std::string& value)
 Term
 Smt2Solver::mk_value(Sort sort, const std::string& num, const std::string& den)
 {
-  assert(sort->is_real());
   std::stringstream val;
+  if (sort->is_pbv())
+  {
+    /* Parametric bit-vector value: 'num' is the bit-width, 'den' the value.
+     * There is no PBV literal syntax, use (int_to_pbv <width> <value>). */
+    val << "(int_to_pbv " << num << " " << den << ")";
+    return std::shared_ptr<Smt2Term>(
+        new Smt2Term(Op::UNDEFINED, {}, {}, {}, val.str()));
+  }
+  assert(sort->is_real());
   val << "(/ " << num << " " << den << ")";
   return std::shared_ptr<Smt2Term>(
       new Smt2Term(Op::UNDEFINED, {}, {}, {}, val.str()));
@@ -1405,6 +1425,7 @@ Smt2Solver::mk_sort(SortKind kind)
     case SORT_RM: sort = get_rm_sort_string(); break;
     case SORT_STRING: sort = get_string_sort_string(); break;
     case SORT_REGLAN: sort = get_reglan_sort_string(); break;
+    case SORT_PBV: sort = get_pbv_sort_string(); break;
     default: assert(false);
   }
   return std::shared_ptr<Smt2Sort>(new Smt2Sort(sort));
@@ -1951,6 +1972,8 @@ Smt2Solver::get_sort(Term term, SortKind sort_kind)
       break;
 
     case SORT_FF: return args[0]->get_sort();
+
+    case SORT_PBV: sort = get_pbv_sort_string(); break;
 
     case SORT_FP:
       if (kind == Op::FP_TO_FP_FROM_BV || kind == Op::FP_TO_FP_FROM_SBV

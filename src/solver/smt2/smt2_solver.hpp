@@ -57,6 +57,7 @@ class Smt2Sort : public AbsSort
   bool is_fp() const override;
   bool is_fun() const override;
   bool is_int() const override;
+  bool is_pbv() const override;
   bool is_real() const override;
   bool is_rm() const override;
   bool is_seq() const override;
@@ -220,6 +221,35 @@ class Smt2Term : public AbsTerm
           {Op::FINITE_FIELD_ADD, "ff.add"},
           {Op::FINITE_FIELD_MULT, "ff.mul"},
           {Op::FINITE_FIELD_NEG, "ff.neg"},
+
+          /* PBV */
+          {Op::PBV_AND, "pbvand"},
+          {Op::PBV_OR, "pbvor"},
+          {Op::PBV_XOR, "pbvxor"},
+          {Op::PBV_NOT, "pbvnot"},
+          {Op::PBV_NEG, "pbvneg"},
+          {Op::PBV_ADD, "pbvadd"},
+          {Op::PBV_SUB, "pbvsub"},
+          {Op::PBV_MULT, "pbvmul"},
+          {Op::PBV_UDIV, "pbvudiv"},
+          {Op::PBV_UREM, "pbvurem"},
+          {Op::PBV_SHL, "pbvshl"},
+          {Op::PBV_LSHR, "pbvlshr"},
+          {Op::PBV_ASHR, "pbvashr"},
+          {Op::PBV_CONCAT, "pconcat"},
+          {Op::PBV_EXTRACT, "pextract"},
+          {Op::PBV_SIGN_EXTEND, "psign_extend"},
+          {Op::PBV_ZERO_EXTEND, "pzero_extend"},
+          {Op::PBV_ULT, "pbvult"},
+          {Op::PBV_ULE, "pbvule"},
+          {Op::PBV_UGT, "pbvugt"},
+          {Op::PBV_UGE, "pbvuge"},
+          {Op::PBV_SLT, "pbvslt"},
+          {Op::PBV_SLE, "pbvsle"},
+          {Op::PBV_SGT, "pbvsgt"},
+          {Op::PBV_SGE, "pbvsge"},
+          {Op::PBV_SIZE, "pbvsize"},
+          {Op::INT_TO_PBV, "int_to_pbv"},
 
           /* FP */
           {Op::FP_TO_FP_FROM_BV, "to_fp"},

@@ -172,6 +172,35 @@ OpKindManager::add_op_kinds()
   add_op_kind(Op::FINITE_FIELD_ADD, n, 0, SORT_FF, {SORT_FF}, THEORY_FF);
   add_op_kind(Op::FINITE_FIELD_MULT, n, 0, SORT_FF, {SORT_FF}, THEORY_FF);
 
+  /* PBV (parametric bit-vectors) */
+  add_op_kind(Op::PBV_AND, n, 0, SORT_PBV, {SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_OR, n, 0, SORT_PBV, {SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_XOR, n, 0, SORT_PBV, {SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_NOT, 1, 0, SORT_PBV, {SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_NEG, 1, 0, SORT_PBV, {SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_ADD, n, 0, SORT_PBV, {SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_SUB, 2, 0, SORT_PBV, {SORT_PBV, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_MULT, n, 0, SORT_PBV, {SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_UDIV, 2, 0, SORT_PBV, {SORT_PBV, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_UREM, 2, 0, SORT_PBV, {SORT_PBV, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_SHL, 2, 0, SORT_PBV, {SORT_PBV, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_LSHR, 2, 0, SORT_PBV, {SORT_PBV, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_ASHR, 2, 0, SORT_PBV, {SORT_PBV, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_CONCAT, n, 0, SORT_PBV, {SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_EXTRACT, 3, 0, SORT_PBV, {SORT_PBV, SORT_INT, SORT_INT}, THEORY_PBV);
+  add_op_kind(Op::PBV_SIGN_EXTEND, 2, 0, SORT_PBV, {SORT_INT, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_ZERO_EXTEND, 2, 0, SORT_PBV, {SORT_INT, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_ULT, 2, 0, SORT_BOOL, {SORT_PBV, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_ULE, 2, 0, SORT_BOOL, {SORT_PBV, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_UGT, 2, 0, SORT_BOOL, {SORT_PBV, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_UGE, 2, 0, SORT_BOOL, {SORT_PBV, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_SLT, 2, 0, SORT_BOOL, {SORT_PBV, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_SLE, 2, 0, SORT_BOOL, {SORT_PBV, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_SGT, 2, 0, SORT_BOOL, {SORT_PBV, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_SGE, 2, 0, SORT_BOOL, {SORT_PBV, SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::PBV_SIZE, 1, 0, SORT_INT, {SORT_PBV}, THEORY_PBV);
+  add_op_kind(Op::INT_TO_PBV, 2, 0, SORT_PBV, {SORT_INT, SORT_INT}, THEORY_PBV);
+
   /* FP */
   add_op_kind(Op::FP_ABS, 1, 0, SORT_FP, {SORT_FP}, THEORY_FP);
   add_op_kind(Op::FP_ADD, 3, 0, SORT_FP, {SORT_RM, SORT_FP}, THEORY_FP);

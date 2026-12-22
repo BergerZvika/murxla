@@ -1170,6 +1170,473 @@ struct Op
 
   /**
    * @}
+   * \addtogroup op-kinds-pbv
+   * @{
+   */
+
+  //// Parametric bit-vectors (cvc5 theory PBV)
+  /**
+   * Parametric bit-vector operator `pbvand` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: #MURXLA_MK_TERM_N_ARGS_BIN
+   * - **args**: `{SORT_PBV, ...}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvand <term_1> ... <term_n>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_AND = "OP_PBV_AND";
+  /**
+   * Parametric bit-vector operator `pbvor` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: #MURXLA_MK_TERM_N_ARGS_BIN
+   * - **args**: `{SORT_PBV, ...}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvor <term_1> ... <term_n>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_OR = "OP_PBV_OR";
+  /**
+   * Parametric bit-vector operator `pbvxor` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: #MURXLA_MK_TERM_N_ARGS_BIN
+   * - **args**: `{SORT_PBV, ...}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvxor <term_1> ... <term_n>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_XOR = "OP_PBV_XOR";
+  /**
+   * Parametric bit-vector operator `pbvnot` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 1
+   * - **args**: `{SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvnot <term_1>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_NOT = "OP_PBV_NOT";
+  /**
+   * Parametric bit-vector operator `pbvneg` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 1
+   * - **args**: `{SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvneg <term_1>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_NEG = "OP_PBV_NEG";
+  /**
+   * Parametric bit-vector operator `pbvadd` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: #MURXLA_MK_TERM_N_ARGS_BIN
+   * - **args**: `{SORT_PBV, ...}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvadd <term_1> ... <term_n>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_ADD = "OP_PBV_ADD";
+  /**
+   * Parametric bit-vector operator `pbvsub` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_PBV, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvsub <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_SUB = "OP_PBV_SUB";
+  /**
+   * Parametric bit-vector operator `pbvmul` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: #MURXLA_MK_TERM_N_ARGS_BIN
+   * - **args**: `{SORT_PBV, ...}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvmul <term_1> ... <term_n>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_MULT = "OP_PBV_MULT";
+  /**
+   * Parametric bit-vector operator `pbvudiv` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_PBV, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvudiv <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_UDIV = "OP_PBV_UDIV";
+  /**
+   * Parametric bit-vector operator `pbvurem` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_PBV, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvurem <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_UREM = "OP_PBV_UREM";
+  /**
+   * Parametric bit-vector operator `pbvshl` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_PBV, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvshl <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_SHL = "OP_PBV_SHL";
+  /**
+   * Parametric bit-vector operator `pbvlshr` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_PBV, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvlshr <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_LSHR = "OP_PBV_LSHR";
+  /**
+   * Parametric bit-vector operator `pbvashr` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_PBV, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvashr <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_ASHR = "OP_PBV_ASHR";
+  /**
+   * Parametric bit-vector operator `pconcat` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: #MURXLA_MK_TERM_N_ARGS_BIN
+   * - **args**: `{SORT_PBV, ...}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pconcat <term_1> ... <term_n>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_CONCAT = "OP_PBV_CONCAT";
+  /**
+   * Parametric bit-vector operator `pextract` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 3
+   * - **args**: `{SORT_PBV, SORT_INT, SORT_INT}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pextract <term_1> <term_2> <term_3>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_EXTRACT = "OP_PBV_EXTRACT";
+  /**
+   * Parametric bit-vector operator `psign_extend` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_INT, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (psign_extend <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_SIGN_EXTEND = "OP_PBV_SIGN_EXTEND";
+  /**
+   * Parametric bit-vector operator `pzero_extend` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_INT, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pzero_extend <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_ZERO_EXTEND = "OP_PBV_ZERO_EXTEND";
+  /**
+   * Parametric bit-vector operator `pbvult` (result: `SORT_BOOL`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_PBV, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvult <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_ULT = "OP_PBV_ULT";
+  /**
+   * Parametric bit-vector operator `pbvule` (result: `SORT_BOOL`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_PBV, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvule <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_ULE = "OP_PBV_ULE";
+  /**
+   * Parametric bit-vector operator `pbvugt` (result: `SORT_BOOL`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_PBV, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvugt <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_UGT = "OP_PBV_UGT";
+  /**
+   * Parametric bit-vector operator `pbvuge` (result: `SORT_BOOL`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_PBV, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvuge <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_UGE = "OP_PBV_UGE";
+  /**
+   * Parametric bit-vector operator `pbvslt` (result: `SORT_BOOL`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_PBV, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvslt <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_SLT = "OP_PBV_SLT";
+  /**
+   * Parametric bit-vector operator `pbvsle` (result: `SORT_BOOL`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_PBV, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvsle <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_SLE = "OP_PBV_SLE";
+  /**
+   * Parametric bit-vector operator `pbvsgt` (result: `SORT_BOOL`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_PBV, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvsgt <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_SGT = "OP_PBV_SGT";
+  /**
+   * Parametric bit-vector operator `pbvsge` (result: `SORT_BOOL`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_PBV, SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvsge <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_SGE = "OP_PBV_SGE";
+  /**
+   * Parametric bit-vector operator `pbvsize` (result: `SORT_INT`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 1
+   * - **args**: `{SORT_PBV}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (pbvsize <term_1>)
+   * \endverbatim
+   */
+  inline static const Kind PBV_SIZE = "OP_PBV_SIZE";
+  /**
+   * Parametric bit-vector operator `int_to_pbv` (result: `SORT_PBV`).
+   *
+   * Created with Solver::mk_term() with
+   * - **arity**: 2
+   * - **args**: `{SORT_INT, SORT_INT}`
+   * - **indices**: `{}`
+   *
+   * SMT-LIB (cvc5 extension):
+   *
+   * \verbatim embed:rst:leading-asterisk
+   * .. code:: smtlib
+   *
+   *     (int_to_pbv <term_1> <term_2>)
+   * \endverbatim
+   */
+  inline static const Kind INT_TO_PBV = "OP_INT_TO_PBV";
+
+  /**
+   * @}
    * \addtogroup op-kinds-fp
    * @{
    */

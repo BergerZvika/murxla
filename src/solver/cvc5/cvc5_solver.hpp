@@ -60,6 +60,7 @@ class Cvc5Sort : public AbsSort
   bool is_dt_parametric() const override;
   bool is_dt_well_founded() const override;
   bool is_ff() const override;
+  bool is_pbv() const override;
   bool is_fp() const override;
   bool is_fun() const override;
   bool is_int() const override;
@@ -163,6 +164,7 @@ class Cvc5Term : public AbsTerm
   bool is_bool_value() const override;
   bool is_bv_value() const override;
   bool is_ff_value() const override;
+  bool is_pbv_value() const override;
   bool is_fp_value() const override;
   bool is_int_value() const override;
   bool is_real_value() const override;

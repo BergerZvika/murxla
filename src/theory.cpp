@@ -24,6 +24,7 @@ operator<<(std::ostream& out, Theory theory)
     case THEORY_FF: out << "THEORY_FF"; break;
     case THEORY_FP: out << "THEORY_FP"; break;
     case THEORY_INT: out << "THEORY_INT"; break;
+    case THEORY_PBV: out << "THEORY_PBV"; break;
     case THEORY_QUANT: out << "THEORY_QUANT"; break;
     case THEORY_REAL: out << "THEORY_REAL"; break;
     case THEORY_SEQ: out << "THEORY_SEQ"; break;

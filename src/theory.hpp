@@ -95,6 +95,13 @@ enum Theory
    */
   THEORY_INT,
   /**
+   * The (not standardized) theory of parametric bit-vectors as implemented in
+   * cvc5's PBV theory: bit-vectors whose bit-width is a symbolic integer term.
+   * Requires #THEORY_INT for width terms (pbvsize, int_to_pbv, extract and
+   * extend).
+   */
+  THEORY_PBV,
+  /**
    * The meta theory of quantifiers.
    *
    * We only create quantified formulas when this theory is enabled.

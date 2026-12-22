@@ -9,6 +9,7 @@
       "THEORY_FF",
       "THEORY_FP",
       "THEORY_INT",
+      "THEORY_PBV",
       "THEORY_QUANT",
       "THEORY_REAL",
       "THEORY_SEQ",
@@ -16,7 +17,21 @@
       "THEORY_STRING",
       "THEORY_TRANSCENDENTAL",
       "THEORY_UF"
-    ]
+    ],
+    "exclude-combinations": {
+      "THEORY_PBV": [
+        "THEORY_ARRAY",
+        "THEORY_BAG",
+        "THEORY_DT",
+        "THEORY_FF",
+        "THEORY_FP",
+        "THEORY_REAL",
+        "THEORY_SEQ",
+        "THEORY_SET",
+        "THEORY_STRING",
+        "THEORY_TRANSCENDENTAL"
+      ]
+    }
   },
 
   "operators": {

@@ -158,6 +158,12 @@ Cvc5Sort::is_ff() const
 }
 
 bool
+Cvc5Sort::is_pbv() const
+{
+  return d_sort.isPBV();
+}
+
+bool
 Cvc5Sort::is_fp() const
 {
   return d_sort.isFloatingPoint();
@@ -506,6 +512,35 @@ std::unordered_map<Op::Kind, ::cvc5::Kind> Cvc5Term::s_kinds_to_cvc5_kinds = {
     {Op::FINITE_FIELD_MULT, ::cvc5::Kind::FINITE_FIELD_MULT},
     {Op::FINITE_FIELD_NEG, ::cvc5::Kind::FINITE_FIELD_NEG},
 
+    /* PBV */
+    {Op::PBV_AND, ::cvc5::Kind::PBV_AND},
+    {Op::PBV_OR, ::cvc5::Kind::PBV_OR},
+    {Op::PBV_XOR, ::cvc5::Kind::PBV_XOR},
+    {Op::PBV_NOT, ::cvc5::Kind::PBV_NOT},
+    {Op::PBV_NEG, ::cvc5::Kind::PBV_NEG},
+    {Op::PBV_ADD, ::cvc5::Kind::PBV_ADD},
+    {Op::PBV_SUB, ::cvc5::Kind::PBV_SUB},
+    {Op::PBV_MULT, ::cvc5::Kind::PBV_MULT},
+    {Op::PBV_UDIV, ::cvc5::Kind::PBV_UDIV},
+    {Op::PBV_UREM, ::cvc5::Kind::PBV_UREM},
+    {Op::PBV_SHL, ::cvc5::Kind::PBV_SHL},
+    {Op::PBV_LSHR, ::cvc5::Kind::PBV_LSHR},
+    {Op::PBV_ASHR, ::cvc5::Kind::PBV_ASHR},
+    {Op::PBV_CONCAT, ::cvc5::Kind::PBV_CONCAT},
+    {Op::PBV_EXTRACT, ::cvc5::Kind::PBV_EXTRACT},
+    {Op::PBV_SIGN_EXTEND, ::cvc5::Kind::PBV_SIGN_EXTEND},
+    {Op::PBV_ZERO_EXTEND, ::cvc5::Kind::PBV_ZERO_EXTEND},
+    {Op::PBV_ULT, ::cvc5::Kind::PBV_ULT},
+    {Op::PBV_ULE, ::cvc5::Kind::PBV_ULE},
+    {Op::PBV_UGT, ::cvc5::Kind::PBV_UGT},
+    {Op::PBV_UGE, ::cvc5::Kind::PBV_UGE},
+    {Op::PBV_SLT, ::cvc5::Kind::PBV_SLT},
+    {Op::PBV_SLE, ::cvc5::Kind::PBV_SLE},
+    {Op::PBV_SGT, ::cvc5::Kind::PBV_SGT},
+    {Op::PBV_SGE, ::cvc5::Kind::PBV_SGE},
+    {Op::PBV_SIZE, ::cvc5::Kind::PBV_SIZE},
+    {Op::INT_TO_PBV, ::cvc5::Kind::INT_TO_PBV},
+
     /* FP */
     {Op::FP_ABS, ::cvc5::Kind::FLOATINGPOINT_ABS},
     {Op::FP_ADD, ::cvc5::Kind::FLOATINGPOINT_ADD},
@@ -704,6 +739,7 @@ std::unordered_map<::cvc5::Kind, Op::Kind> Cvc5Term::s_cvc5_kinds_to_kinds = {
     {::cvc5::Kind::CONST_BOOLEAN, Op::VALUE},
     {::cvc5::Kind::CONST_BITVECTOR, Op::VALUE},
     {::cvc5::Kind::CONST_FINITE_FIELD, Op::VALUE},
+    {::cvc5::Kind::CONST_PBV, Op::VALUE},
     {::cvc5::Kind::CONST_FLOATINGPOINT, Op::VALUE},
     {::cvc5::Kind::CONST_RATIONAL, Op::VALUE},
     {::cvc5::Kind::CONST_INTEGER, Op::VALUE},
@@ -783,6 +819,35 @@ std::unordered_map<::cvc5::Kind, Op::Kind> Cvc5Term::s_cvc5_kinds_to_kinds = {
     {::cvc5::Kind::FINITE_FIELD_ADD, Op::FINITE_FIELD_ADD},
     {::cvc5::Kind::FINITE_FIELD_MULT, Op::FINITE_FIELD_MULT},
     {::cvc5::Kind::FINITE_FIELD_NEG, Op::FINITE_FIELD_NEG},
+
+    /* PBV */
+    {::cvc5::Kind::PBV_AND, Op::PBV_AND},
+    {::cvc5::Kind::PBV_OR, Op::PBV_OR},
+    {::cvc5::Kind::PBV_XOR, Op::PBV_XOR},
+    {::cvc5::Kind::PBV_NOT, Op::PBV_NOT},
+    {::cvc5::Kind::PBV_NEG, Op::PBV_NEG},
+    {::cvc5::Kind::PBV_ADD, Op::PBV_ADD},
+    {::cvc5::Kind::PBV_SUB, Op::PBV_SUB},
+    {::cvc5::Kind::PBV_MULT, Op::PBV_MULT},
+    {::cvc5::Kind::PBV_UDIV, Op::PBV_UDIV},
+    {::cvc5::Kind::PBV_UREM, Op::PBV_UREM},
+    {::cvc5::Kind::PBV_SHL, Op::PBV_SHL},
+    {::cvc5::Kind::PBV_LSHR, Op::PBV_LSHR},
+    {::cvc5::Kind::PBV_ASHR, Op::PBV_ASHR},
+    {::cvc5::Kind::PBV_CONCAT, Op::PBV_CONCAT},
+    {::cvc5::Kind::PBV_EXTRACT, Op::PBV_EXTRACT},
+    {::cvc5::Kind::PBV_SIGN_EXTEND, Op::PBV_SIGN_EXTEND},
+    {::cvc5::Kind::PBV_ZERO_EXTEND, Op::PBV_ZERO_EXTEND},
+    {::cvc5::Kind::PBV_ULT, Op::PBV_ULT},
+    {::cvc5::Kind::PBV_ULE, Op::PBV_ULE},
+    {::cvc5::Kind::PBV_UGT, Op::PBV_UGT},
+    {::cvc5::Kind::PBV_UGE, Op::PBV_UGE},
+    {::cvc5::Kind::PBV_SLT, Op::PBV_SLT},
+    {::cvc5::Kind::PBV_SLE, Op::PBV_SLE},
+    {::cvc5::Kind::PBV_SGT, Op::PBV_SGT},
+    {::cvc5::Kind::PBV_SGE, Op::PBV_SGE},
+    {::cvc5::Kind::PBV_SIZE, Op::PBV_SIZE},
+    {::cvc5::Kind::INT_TO_PBV, Op::INT_TO_PBV},
 
     /* FP */
     {::cvc5::Kind::FLOATINGPOINT_ABS, Op::FP_ABS},
@@ -1052,6 +1117,12 @@ Cvc5Term::is_ff_value() const
 }
 
 bool
+Cvc5Term::is_pbv_value() const
+{
+  return d_term.isPbvValue();
+}
+
+bool
 Cvc5Term::is_fp_value() const
 {
   return d_term.isFloatingPointValue();
@@ -1298,6 +1369,7 @@ Cvc5Solver::mk_sort(SortKind kind)
   {
     case SORT_BOOL: cvc5_res = TRACE_TM(getBooleanSort); break;
     case SORT_INT: cvc5_res = TRACE_TM(getIntegerSort); break;
+    case SORT_PBV: cvc5_res = TRACE_TM(getPBVSort); break;
     case SORT_REAL: cvc5_res = TRACE_TM(getRealSort); break;
     case SORT_RM: cvc5_res = TRACE_TM(getRoundingModeSort); break;
     case SORT_REGLAN: cvc5_res = TRACE_TM(getRegExpSort); break;
@@ -1307,7 +1379,8 @@ Cvc5Solver::mk_sort(SortKind kind)
       MURXLA_CHECK_CONFIG(false)
           << "unsupported sort kind '" << kind
           << "' as argument to Cvc5Solver::mk_sort, expected '" << SORT_BOOL
-          << "', '" << SORT_INT << "', '" << SORT_REAL << "', '" << SORT_RM
+          << "', '" << SORT_INT << "', '" << SORT_PBV << "', '" << SORT_REAL
+          << "', '" << SORT_RM
           << "', '" << SORT_REGLAN << "' or '" << SORT_STRING << "'";
   }
   MURXLA_TEST(!cvc5_res.isNull());
@@ -1779,12 +1852,48 @@ Cvc5Solver::mk_value(Sort sort, const std::string& value)
 Term
 Cvc5Solver::mk_value(Sort sort, const std::string& num, const std::string& den)
 {
+  ::cvc5::Term cvc5_res;
+
+  if (sort->is_pbv())
+  {
+    /* Parametric bit-vector value: 'num' is the bit-width, 'den' the value,
+     * both in decimal. */
+    uint32_t bw = str_to_uint32(num);
+    const std::string& value = den;
+    uint64_t val64           = 0;
+    bool fits64              = true;
+    try
+    {
+      val64 = std::stoull(value);
+    }
+    catch (std::out_of_range& e)
+    {
+      fits64 = false;
+    }
+    if (fits64 && d_rng.flip_coin())
+    {
+      cvc5_res = TRACE_TM(mkPBV, bw, val64);
+    }
+    else if (d_rng.flip_coin())
+    {
+      cvc5_res = TRACE_TM(mkPBV, bw, value, 10);
+    }
+    else
+    {
+      cvc5_res = TRACE_TM(mkPBV, bw, str_dec_to_bin(value), 2);
+    }
+    MURXLA_TEST(!cvc5_res.isNull());
+    std::shared_ptr<Cvc5Term> res(
+        new Cvc5Term(d_tracer, d_rng, d_tm.get(), cvc5_res));
+    assert(res);
+    return res;
+  }
+
   assert(sort->is_real());
   MURXLA_CHECK_CONFIG(sort->is_real())
       << "unexpected sort of kind '" << sort->get_kind()
       << "' as argument to "
-         "Cvc5Solver::mk_value, expected Real sort";
-  ::cvc5::Term cvc5_res;
+         "Cvc5Solver::mk_value, expected Real sort or PBV sort";
 
   cvc5_res = TRACE_TM(mkReal,
                       static_cast<int64_t>(strtoull(num.c_str(), nullptr, 10)),

@@ -443,6 +443,12 @@ AbsTerm::is_ff() const
 }
 
 bool
+AbsTerm::is_pbv() const
+{
+  return get_sort()->is_pbv();
+}
+
+bool
 AbsTerm::is_fp() const
 {
   return get_sort()->is_fp();
@@ -530,6 +536,12 @@ bool
 AbsTerm::is_ff_value() const
 {
   return get_leaf_kind() == LeafKind::VALUE && is_ff();
+}
+
+bool
+AbsTerm::is_pbv_value() const
+{
+  return get_leaf_kind() == LeafKind::VALUE && is_pbv();
 }
 
 bool

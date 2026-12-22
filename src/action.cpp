@@ -311,6 +311,13 @@ ActionSetLogic::generate()
     logic += "BV";
   }
 
+  it = enabled_theories.find(THEORY_PBV);
+  if (it != enabled_theories.end())
+  {
+    enabled_theories.erase(THEORY_PBV);
+    logic += "PBV";
+  }
+
   it = enabled_theories.find(THEORY_FF);
   if (it != enabled_theories.end())
   {
@@ -794,6 +801,7 @@ ActionMkSort::generate()
 
     case SORT_BOOL:
     case SORT_INT:
+    case SORT_PBV:
     case SORT_REAL:
     case SORT_REGLAN:
     case SORT_STRING:
@@ -989,6 +997,14 @@ ActionMkSort::untrace(const std::vector<std::string>& tokens)
       MURXLA_CHECK_TRACE(theories.find(THEORY_ALL) != theories.end()
                          || theories.find(THEORY_INT) != theories.end())
           << "solver does not support theory of integers";
+      MURXLA_CHECK_TRACE_NTOKENS_OF_SORT(1, n_tokens, kind);
+      res = run(kind);
+      break;
+
+    case SORT_PBV:
+      MURXLA_CHECK_TRACE(theories.find(THEORY_ALL) != theories.end()
+                         || theories.find(THEORY_PBV) != theories.end())
+          << "solver does not support theory of parametric bit-vectors";
       MURXLA_CHECK_TRACE_NTOKENS_OF_SORT(1, n_tokens, kind);
       res = run(kind);
       break;
@@ -2462,6 +2478,10 @@ ActionMkTerm::check_term(Term term)
     MURXLA_TEST(term->is_ff());
     MURXLA_TEST(sort->get_ff_size() == term->get_ff_size());
   }
+  else if (sort->is_pbv())
+  {
+    MURXLA_TEST(term->is_pbv());
+  }
   else if (sort->is_fp())
   {
     MURXLA_TEST(term->is_fp());
@@ -2840,6 +2860,19 @@ ActionMkValue::generate(Sort sort)
               d_rng.pick<uint32_t>(1, MURXLA_INT_LEN_MAX)));
       break;
 
+    case SORT_PBV:
+    {
+      /* A parametric bit-vector value carries its concrete bit-width. Prefer
+       * small widths, values are given as {width, value} in decimal. */
+      uint32_t bw = d_rng.pick_with_prob(700)
+                        ? d_rng.pick<uint32_t>(1, 8)
+                        : d_rng.pick<uint32_t>(1, MURXLA_BW_MAX);
+      run(sort,
+          std::to_string(bw),
+          str_bin_to_dec(d_rng.pick_bin_string(bw)));
+    }
+    break;
+
     case SORT_REAL:
       /* RNGenerator::pick_real_string picks from 2 different options, hence
        * we pick between this and passing two decimal strings as rational
@@ -2920,7 +2953,7 @@ ActionMkValue::untrace(const std::vector<std::string>& tokens)
       }
       else
       {
-        assert(sort->is_real());
+        assert(sort->is_real() || sort->is_pbv());
         res = run(sort, str_to_str(tokens[1]), str_to_str(tokens[2]));
       }
       break;
@@ -3048,6 +3081,10 @@ ActionMkValue::check_value(Term term)
   else if (term->is_ff())
   {
     MURXLA_TEST(term->is_ff_value());
+  }
+  else if (term->is_pbv())
+  {
+    MURXLA_TEST(term->is_pbv_value());
   }
   else if (term->is_fp())
   {

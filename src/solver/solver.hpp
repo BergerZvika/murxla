@@ -121,6 +121,11 @@ class AbsSort
    */
   virtual bool is_ff() const { return false; }
   /**
+   * Determine if this sort is a parametric bit-vector sort.
+   * @return  True if this sort is a parametric bit-vector sort.
+   */
+  virtual bool is_pbv() const { return false; }
+  /**
    * Determine if this sort is a floating-point sort.
    * @return  True if this sort is a floating-point sort.
    */
@@ -819,6 +824,11 @@ class AbsTerm
    */
   virtual bool is_ff() const;
   /**
+   * Determine if this term is a parametric bit-vector term.
+   * @return True if this term is a parametric bit-vector term.
+   */
+  virtual bool is_pbv() const;
+  /**
    * Determine if this term is a floating-point term.
    * @return True if this term is a floating-point term.
    */
@@ -894,6 +904,11 @@ class AbsTerm
    * @return True if this term is a finite-field value.
    */
   virtual bool is_ff_value() const;
+  /**
+   * Determine if this term is a parametric bit-vector value.
+   * @return True if this term is a parametric bit-vector value.
+   */
+  virtual bool is_pbv_value() const;
   /**
    * Determine if this term is a floating-point value.
    * @return True if this term is a floating-point value.

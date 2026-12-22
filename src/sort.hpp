@@ -30,6 +30,7 @@ enum SortKind
                    ///< signifcand size.
   SORT_FUN,        ///< Function sort, parameterized over domain sorts.
   SORT_INT,        ///< Integer sort.
+  SORT_PBV,        ///< Parametric bit-vector sort (symbolic bit-width).
   SORT_REAL,       ///< Real sort.
   SORT_RM,         ///< RoundingMode sort.
   SORT_REGLAN,     ///< Regular language sort.
@@ -74,6 +75,7 @@ static std::unordered_map<SortKind, std::string> sort_kinds_to_str{
     {SORT_FP, "SORT_FP"},
     {SORT_FUN, "SORT_FUN"},
     {SORT_INT, "SORT_INT"},
+    {SORT_PBV, "SORT_PBV"},
     {SORT_REAL, "SORT_REAL"},
     {SORT_RM, "SORT_RM"},
     {SORT_SEQ, "SORT_SEQ"},
